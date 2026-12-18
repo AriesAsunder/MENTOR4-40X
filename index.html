@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Power on a salvaged survey terminal and explore the war-torn basin of Aries V. An interactive field archive for Aries Asunder.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ariesasunder.github.io/MENTOR4-40X/">
+<meta property="og:title" content="MENTOR 4-40X Terminal — Aries Asunder Field Archive">
+<meta property="og:description" content="Power on a salvaged survey terminal and explore the war-torn basin of Aries V.">
+<meta property="og:image" content="https://ariesasunder.github.io/MENTOR4-40X/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Aries_Asunder">
+<meta name="twitter:title" content="MENTOR 4-40X Terminal — Aries Asunder Field Archive">
+<meta name="twitter:description" content="Power on a salvaged survey terminal and explore the war-torn basin of Aries V.">
+<meta name="twitter:image" content="https://ariesasunder.github.io/MENTOR4-40X/preview.jpg">
 <title>MENTOR 4-40X Terminal — Aries Asunder Field Archive</title>
 <meta name="claude:search" content="An interactive map terminal for an original post-apocalyptic science fiction world. Visitors click glowing provinces on a retro CRT-style screen to read survey entries, faction notes and a history timeline in a side text screen. It looks like an old phosphor computer console set into a dark metal housing, similar to a game world map or lore archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -741,7 +753,7 @@ function initAudio(){
  if(actx)return loading;
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return Promise.resolve();
  actx=new AC();master=actx.createGain();master.gain.value=soundOn?1:0;master.connect(actx.destination);ambBus=actx.createGain();ambBus.gain.value=powered?1:0;ambBus.connect(master);
- loading=Promise.all(['button','hum','computer','blip','start'].map(n=>fetch('snd/'+n+'.mp3?v=2').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>actx.decodeAudioData(b,ok,no))).then(buf=>{bufs[n]=buf}).catch(()=>{})))
+ loading=Promise.all(['button','hum','computer','blip','start'].map(n=>fetch('snd/'+n+'.mp3?v=2').then(r=>{if(!r.ok)throw 0;return r}).catch(()=>fetch(n+'.mp3?v=2')).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>actx.decodeAudioData(b,ok,no))).then(buf=>{bufs[n]=buf}).catch(()=>{})))
   .then(()=>{[['hum',.6],['computer',.3]].forEach(([n,v])=>{if(!bufs[n])return;const s=actx.createBufferSource();s.buffer=bufs[n];s.loop=true;const g=actx.createGain();g.gain.setValueAtTime(0,actx.currentTime);g.gain.linearRampToValueAtTime(v,actx.currentTime+2);s.connect(g).connect(ambBus);s.start()})});
  return loading;
 }
